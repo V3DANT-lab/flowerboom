@@ -1,4 +1,16 @@
-opencv-python
-mediapipe
-numpy
-pygame
+# Palm Bloom — dependencies
+#
+# IMPORTANT: install opencv-contrib-python ONLY.
+# MediaPipe depends on the contrib build, and installing plain
+# opencv-python alongside it leaves two copies of the `cv2` module fighting
+# over the same files (which shows up as random import errors or a stale
+# cv2). opencv-contrib-python provides `cv2` on its own.
+#
+# NOTE: this project uses the MediaPipe Tasks API
+# (mediapipe.tasks.python.vision.HandLandmarker), so MediaPipe must be
+# 1.0 or newer. MediaPipe 0.10.x does not have the Tasks API; MediaPipe 1.x
+# removed the legacy mp.solutions API.
+mediapipe>=1.0.0
+opencv-contrib-python>=4.5.0
+numpy>=1.24.0
+pygame>=2.1.0
